@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8083/purchase-order/enums/status)",
+      "Bash(curl -s http://localhost:8080/api/auth/login)",
+      "Bash(curl -s -X POST http://localhost:8083/purchase-order/create -H 'Content-Type: application/json' -H 'X-User-Id: 1' -H 'X-User-Name: 张三' -d '{ *)",
+      "Bash(python -m json.tool)",
+      "Bash(curl *)"
+    ]
+  }
+}

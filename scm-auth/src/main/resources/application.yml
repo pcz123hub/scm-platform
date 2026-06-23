@@ -1,0 +1,41 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: scm-auth
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:192.168.44.100:8848}
+        namespace: ${NACOS_NAMESPACE:scm-dev}
+      config:
+        server-addr: ${NACOS_ADDR:192.168.44.100:8848}
+        namespace: ${NACOS_NAMESPACE:scm-dev}
+        file-extension: yaml
+  config:
+    import:
+      - optional:nacos:scm-auth.yaml?group=DEFAULT_GROUP
+      - optional:nacos:common-database.yaml?group=DEFAULT_GROUP
+      - optional:nacos:common-redis.yaml?group=DEFAULT_GROUP
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/scm_purchase_order?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root123}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+
+mybatis-plus:
+  type-aliases-package: com.scm.auth.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+auth:
+  jwt:
+    secret: NmE5MDg3ZjU2MzA0YjE1YzQ4ZjY3Y2I5NzE4ZDEyMzQ1Njc4OTBhYmNkZWYwMTIzNDU2Nzg5MGFiY2RlZjAxMjM0NTY3ODkwYWJjZGVmMDEyMzQ1Njc4OTBhYmNkZWY=
+    expiration: 86400000

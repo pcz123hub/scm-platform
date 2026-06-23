@@ -1,0 +1,81 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: scm-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:192.168.44.100:8848}
+        namespace: ${NACOS_NAMESPACE:scm-dev}
+      config:
+        server-addr: ${NACOS_ADDR:192.168.44.100:8848}
+        namespace: ${NACOS_NAMESPACE:scm-dev}
+        file-extension: yaml
+    gateway:
+      routes:
+        - id: scm-auth
+          uri: lb://scm-auth
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+        - id: scm-purchase-order
+          uri: lb://scm-purchase-order
+          predicates:
+            - Path=/api/purchase-order/**, /api/supplier-portal/**, /api/inquiry/**
+          filters:
+            - StripPrefix=1
+        - id: scm-supplier
+          uri: lb://scm-supplier
+          predicates:
+            - Path=/api/supplier/**
+          filters:
+            - StripPrefix=1
+        - id: scm-inventory
+          uri: lb://scm-inventory
+          predicates:
+            - Path=/api/inventory/**
+          filters:
+            - StripPrefix=1
+        - id: scm-approval
+          uri: lb://scm-approval
+          predicates:
+            - Path=/api/approval/**
+          filters:
+            - StripPrefix=1
+        - id: scm-finance
+          uri: lb://scm-finance
+          predicates:
+            - Path=/api/finance/**
+          filters:
+            - StripPrefix=1
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+  config:
+    import:
+      - optional:nacos:scm-gateway.yaml?group=DEFAULT_GROUP
+      - optional:nacos:common-redis.yaml?group=DEFAULT_GROUP
+  data:
+    redis:
+      host: ${REDIS_HOST:192.168.44.100}
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+
+gateway:
+  auth:
+    skip-paths:
+      - /api/auth/login
+      - /api/auth/register
+      - /api/auth/refresh
+      - /api/supplier-portal/auth/login
+      - /v3/api-docs
+      - /swagger-ui
+      - /doc.html

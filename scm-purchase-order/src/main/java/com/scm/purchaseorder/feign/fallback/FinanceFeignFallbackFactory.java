@@ -1,0 +1,21 @@
+package com.scm.purchaseorder.feign.fallback;
+
+import com.scm.common.result.ErrorCode;
+import com.scm.common.result.Result;
+import com.scm.purchaseorder.feign.FinanceFeignClient;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cloud.openfeign.FallbackFactory;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Slf4j
+@Component
+public class FinanceFeignFallbackFactory implements FallbackFactory<FinanceFeignClient> {
+
+    @Override
+    public FinanceFeignClient create(Throwable cause) {
+        log.error("财务服务调用失败: {}", cause.getMessage());
+        return request -> Result.error(ErrorCode.FINANCE_SERVICE_ERROR);
+    }
+}
